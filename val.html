@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #5a3d5c;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            margin: 20px;
+            overflow: hidden;
+        }
+        
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e63946;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .button-container {
+            position: relative;
+            height: 120px;
+            margin: 40px 0;
+        }
+        
+        .valentine-button {
+            position: absolute;
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(to right, #e63946, #ff758c);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+            transition: all 0.3s ease;
+            z-index: 5;
+            white-space: nowrap;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .valentine-button:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4);
+        }
+        
+        .valentine-button:focus {
+            outline: none;
+        }
+        
+        .response-message {
+            min-height: 80px;
+            font-size: 1.5rem;
+            color: #e63946;
+            font-weight: 600;
+            margin-top: 20px;
+            padding: 15px;
+            transition: all 0.5s ease;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .attempt-counter {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #777;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 228, 230, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .heart-icon {
+            color: #e63946;
+            font-size: 2rem;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .heart-icon:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .heart-icon:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .love-messages {
+            background-color: rgba(255, 240, 245, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #e63946;
+            font-size: 1.1rem;
+            min-height: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .valentine-button {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .valentine-button {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine? ❤️</h1>
+        
+        <div class="hearts-container">
+            <div class="heart-icon">❤️</div>
+            <div class="heart-icon">💖</div>
+            <div class="heart-icon">❤️</div>
+        </div>
+        
+        <div class="message">
+            <p>My dearest, I've created this special website just for you because you mean the world to me.</p>
+            <p>This Valentine's Day, I want to make it unforgettable. Will you do me the honor of being my Valentine?</p>
+        </div>
+        
+        <div class="love-messages" id="loveMessages">
+            💕 Catch my heart if you can! 💕
+        </div>
+        
+        <div class="button-container">
+            <button class="valentine-button" id="valentineButton">YES! Of Course! ❤️</button>
+        </div>
+        
+        <div class="response-message" id="responseMessage">
+            Waiting for your answer...
+        </div>
+        
+        <div class="attempt-counter" id="attemptCounter">
+            Attempts to catch the button: <span id="attemptCount">0</span>
+        </div>
+        
+        <div class="instructions">
+            <p><i class="fas fa-lightbulb"></i> Hint: Try to catch the button before it escapes! Don't give up, my love! 💪</p>
+        </div>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #e63946;"></i> for the most special person in my life</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.getElementById('valentineButton');
+            const responseMessage = document.getElementById('responseMessage');
+            const attemptCounter = document.getElementById('attemptCount');
+            const buttonContainer = document.querySelector('.button-container');
+            const heartsBg = document.getElementById('heartsBg');
+            const loveMessages = document.getElementById('loveMessages');
+            
+            let attemptCount = 0;
+            let buttonClicked = false;
+            
+            // Updated fun loving messages
+            let messages = [
+                "Catch me if you can! 💘",
+                "Try, try, don't cry! 😘",
+                "You're getting warmer! 🔥",
+                "Almost got me! 😉",
+                "My heart is quick! 💓",
+                "Love is a chase! 🏃‍♂️💨",
+                "Don't give up on us! 💪",
+                "You can catch my heart! 🎯",
+                "Love finds a way! 🌈",
+                "Never stop trying! ⭐",
+                "Persistence wins love! 🏆",
+                "You're my favorite hunter! 🎣",
+                "This love is worth it! 💖",
+                "Chase me, darling! 🥰",
+                "Your effort is romantic! 💕"
+            ];
+            
+            // Loving response messages based on attempts
+            let responseMessages = [
+                "Waiting for your answer...",
+                "Trying to catch me? How cute! 😍",
+                "You're getting closer, my love! 🌟",
+                "Determination is so attractive! 💘",
+                "I love your persistence! 😘",
+                "You never give up on us! 💪",
+                "This is so much fun with you! 🥰",
+                "You're making my heart race! 💓",
+                "Every attempt shows your love! ❤️",
+                "You're winning my heart! 🏆",
+                "I'm falling for you more! 💖",
+                "This chase is romantic! 🌹",
+                "You're the best hunter ever! 🎯",
+                "My heart wants to be caught by you! 💘",
+                "Okay, okay... you win! You caught my heart! 😍"
+            ];
+            
+            let messageIndex = 0;
+            
+            // Create floating hearts in background
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heartsBg.appendChild(heart);
+            }
+            
+            // Function to move button to a random position
+            function moveButton() {
+                if (buttonClicked) return;
+                
+                const containerRect = buttonContainer.getBoundingClientRect();
+                const buttonRect = button.getBoundingClientRect();
+                
+                // Calculate max positions to keep button within container
+                const maxX = containerRect.width - buttonRect.width;
+                const maxY = containerRect.height - buttonRect.height;
+                
+                // Generate random position within container
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Move the button
+                button.style.left = `${randomX}px`;
+                button.style.top = `${randomY}px`;
+                
+                // Update attempt counter
+                attemptCount++;
+                attemptCounter.textContent = attemptCount;
+                
+                // Change button text after a few attempts
+                if (attemptCount > 2 && messageIndex < messages.length) {
+                    button.textContent = messages[messageIndex % messages.length];
+                    messageIndex++;
+                }
+                
+                // Change top love message
+                if (attemptCount % 3 === 0) {
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    loveMessages.innerHTML = `💕 ${randomMessage} 💕`;
+                    loveMessages.style.animation = 'none';
+                    setTimeout(() => {
+                        loveMessages.style.animation = 'heartbeat 1.5s infinite';
+                    }, 10);
+                }
+                
+                // Change response message based on attempts
+                let responseIndex = Math.min(attemptCount, responseMessages.length - 1);
+                responseMessage.textContent = responseMessages[responseIndex];
+                
+                // Add some fun effects
+                if (attemptCount % 5 === 0) {
+                    buttonContainer.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        buttonContainer.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }
+            
+            // Button hover event - move button when hovered
+            button.addEventListener('mouseover', function() {
+                if (!buttonClicked) {
+                    moveButton();
+                }
+            });
+            
+            // Button touch event for mobile devices
+            button.addEventListener('touchstart', function(e) {
+                if (!buttonClicked) {
+                    e.preventDefault();
+                    moveButton();
+                }
+            });
+            
+            // Button click event - final response
+            button.addEventListener('click', function() {
+                if (buttonClicked) return;
+                
+                buttonClicked = true;
+                button.style.transition = 'all 0.5s ease';
+                button.style.left = '50%';
+                button.style.top = '50%';
+                button.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                button.style.backgroundColor = '#4CAF50';
+                button.style.backgroundImage = 'linear-gradient(to right, #4CAF50, #45a049)';
+                button.textContent = "YAY! You caught my heart! 🎉❤️";
+                
+                responseMessage.innerHTML = "You're the best! I'm the luckiest person in the world!<br>Happy Valentine's Day, my love! 💕";
+                responseMessage.style.fontSize = '2rem';
+                responseMessage.style.color = '#4CAF50';
+                
+                loveMessages.innerHTML = "💖 You won my heart forever! 💖";
+                loveMessages.style.fontSize = '1.5rem';
+                loveMessages.style.color = '#4CAF50';
+                
+                // Create celebration effect
+                createCelebration();
+            });
+            
+            // Function to create celebration effect
+            function createCelebration() {
+                // Add more floating hearts
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤️';
+                        heart.style.left = `${Math.random() * 100}%`;
+                        heart.style.top = `${Math.random() * 100}%`;
+                        heart.style.animationDelay = `${Math.random() * 5}s`;
+                        heart.style.fontSize = `${Math.random() * 25 + 20}px`;
+                        heart.style.color = '#e63946';
+                        heart.style.zIndex = '100';
+                        document.body.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 6000);
+                    }, i * 100);
+                }
+                
+                // Change background color gradually
+                let colors = ['#ffafbd', '#ffc3a0', '#a1c4fd', '#c2e9fb', '#fad0c4'];
+                let currentIndex = 0;
+                
+                const colorInterval = setInterval(() => {
+                    document.body.style.background = `linear-gradient(135deg, ${colors[currentIndex]}, ${colors[(currentIndex + 1) % colors.length]})`;
+                    currentIndex = (currentIndex + 1) % colors.length;
+                }, 2000);
+                
+                // Add confetti effect
+                createConfetti();
+            }
+            
+            // Function to create confetti effect
+            function createConfetti() {
+                const confettiColors = ['#e63946', '#4CAF50', '#ffc300', '#4361ee', '#f72585'];
+                
+                for (let i = 0; i < 150; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.style.position = 'absolute';
+                        confetti.style.width = '10px';
+                        confetti.style.height = '10px';
+                        confetti.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                        confetti.style.borderRadius = '50%';
+                        confetti.style.left = `${Math.random() * 100}%`;
+                        confetti.style.top = '-10px';
+                        confetti.style.zIndex = '999';
+                        document.body.appendChild(confetti);
+                        
+                        // Animate confetti falling
+                        const animation = confetti.animate([
+                            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                            { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 3000 + 2000,
+                            easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                        });
+                        
+                        // Remove confetti after animation
+                        animation.onfinish = () => {
+                            confetti.remove();
+                        };
+                    }, i * 20);
+                }
+            }
+            
+            // Initialize button position
+            moveButton();
+            
+            // Change the top message periodically
+            setInterval(() => {
+                if (!buttonClicked) {
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    loveMessages.innerHTML = `💕 ${randomMessage} 💕`;
+                    loveMessages.style.animation = 'none';
+                    setTimeout(() => {
+                        loveMessages.style.animation = 'heartbeat 1.5s infinite';
+                    }, 10);
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
